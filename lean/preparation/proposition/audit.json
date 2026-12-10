@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty product in dimension zero is the probability law of total mass one on the singleton coordinate space.",
+      "clause": "standard-gaussian-law",
+      "conclusion": "The measure inside Real.log is this product law evaluated on the scaled body. This is the gamma_n appearing in the paper’s scalar question.",
+      "definitions": "On the coordinate space Fin n → ℝ, Measure.pi of identical gaussianReal 0 1 factors gives the standard Gaussian with mean zero and identity covariance.",
+      "dependencies": "The product construction and the one-dimensional standard Gaussian come from Mathlib. The upstream claim uses the identical measure definition.",
+      "hypotheses": "The law requires only the finite dimension n. Convexity and centering are conditions on K, carried by separate hypotheses.",
+      "nonvacuity": "Independent standard normal laws in finite products exist in every finite dimension and have positive mass on each nonempty open subset.",
+      "quantifiers": "The construction gives one Gaussian probability law for each dimension n. The target then uses that same law for every eligible K and every real t.",
+      "scope_and_credit": "Section 1.2 identifies gamma_n as the standard Gaussian law used in the B-theorem. Faifman and Polterovich use the same notation in Question 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonempty interior condition gives full dimension for n ≥ 1. Compact sets with empty ambient interior fail the stated premise.",
+      "clause": "convex-body",
+      "conclusion": "Only sets satisfying all three conditions enter the implication asserting concavity. This matches the domain of Question 5.3.",
+      "definitions": "The conjunction Convex ℝ K, IsCompact K and (interior K).Nonempty is exactly the Euclidean convex-body definition in Section 1.1.",
+      "dependencies": "Mathlib supplies the set convexity, compactness and interior notions, which are the same predicates used by the pinned upstream claim.",
+      "hypotheses": "Compactness and convexity concern the same K, and interior is taken in the ambient finite-dimensional coordinate space.",
+      "nonvacuity": "A cube symmetric about the origin is compact and convex with nonempty interior and has zero coordinate first moments.",
+      "quantifiers": "The target quantifies over every set K in Fin n → ℝ, subject to the convex-body predicate and the separately stated centering predicate.",
+      "scope_and_credit": "Section 1.1, page 2, supplies the definition of convex body, and both clauses of Question 5.3 use that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full-dimensional compact bodies have strictly positive finite volume. The single nonempty body in dimension zero already has zero vector barycenter.",
+      "clause": "lebesgue-barycenter",
+      "conclusion": "All coordinate moments equal zero if and only if the volume-normalized Lebesgue barycenter of the body is the origin.",
+      "definitions": "The set integrals are with respect to the inferred Lebesgue volume on Fin n → ℝ. Dividing the vector first moment by the positive volume gives the Lebesgue barycenter.",
+      "dependencies": "Mathlib supplies the ambient volume, coordinate functions and set integral. Upstream BarycenterZero has the same quantified integral.",
+      "hypotheses": "Compactness gives measurability, bounded coordinates and finite volume, and nonempty interior makes the volume positive. Each coordinate integral is well defined.",
+      "nonvacuity": "A centered cube satisfies the condition by cancellation under coordinate reflections. The pinned refutation also supplies a centered pyramid in dimension sixteen.",
+      "quantifiers": "For a single body K the target requires the vanishing integral for every coordinate i in Fin n. This expresses a zero vector moment.",
+      "scope_and_credit": "Question 5.3 explicitly says Lebesgue barycenter. The credit for the original hypothesis belongs to Faifman and Polterovich.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the dilation is the identity, and finite negative t gives a positive contraction. Gaussian mass stays positive and at most one.",
+      "clause": "scalar-dilation",
+      "conclusion": "The logarithm of the measured scalar image is the function supplied to ConcaveOn in the target, with the whole real line as its domain.",
+      "definitions": "Pointwise scalar action Real.exp t • K is the set of exp t times x for x in K. The expression then takes the real Gaussian mass and its real logarithm.",
+      "dependencies": "Mathlib supplies pointwise scalar action, Real.exp, measure, ENNReal.toReal and Real.log. The same operations occur in the upstream scalar claim.",
+      "hypotheses": "A positive exponential factor is invertible and carries a nonempty open subset of K to a nonempty open subset of the dilated body.",
+      "nonvacuity": "The Gaussian has a strictly positive density in positive dimension. Thus a full-dimensional scaled body has strictly positive mass at every real parameter.",
+      "quantifiers": "For each eligible K and each real t the argument of the Gaussian measure is the image under multiplication by the positive scalar exp t.",
+      "scope_and_credit": "This formula formalizes the first clause of Question 5.3. The second clause specializes to the same dilation at the identity matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using all natural dimensions merely includes the true zero-dimensional case. In that case the only nonempty body has constant Gaussian mass one and constant logarithm zero.",
+      "clause": "universal-scalar-log-concavity",
+      "conclusion": "ConcaveOn ℝ Set.univ fixes the positive assertion of concavity on all of ℝ, including its usual weak concavity inequality. A refutation must prove the negation of this proposition.",
+      "definitions": "The standard Gaussian mass of the exp t dilate is positive and finite, so log-concavity of the mass is concavity of the real logarithm of that mass.",
+      "dependencies": "The target proposition expands to the same formula as upstream claim through the three local definitions. The separate proof candidate invokes upstream result of type ¬ claim.",
+      "hypotheses": "The antecedents require a compact convex body of nonempty interior, with vanishing Lebesgue first moment in every coordinate.",
+      "nonvacuity": "Centered cubes show the antecedents are satisfiable. The pinned witness satisfies them in dimension sixteen and violates the midpoint inequality.",
+      "quantifiers": "The assertion quantifies over all n and K with the body and Lebesgue centering hypotheses, and over the real parameters and convex weights encoded by ConcaveOn.",
+      "scope_and_credit": "Faifman and Polterovich pose the scalar question in the cited preprint. TrureTuring supplies the later Lean refutation. Matrix dilation has a separate source coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7b2b035ee74cca49d072074bd2b24a4ef1c8f3cbc7fd3edbd2f60b7d18deb72",
+  "repository": "lean4human/L4H-20261210-071308-1599-FaifmanPolterovichCentredGaussianScalarDilation",
+  "reviewer_operation": "site-review-m-WWm4PdS-zcAK3QSO31IlK_SBjUVfAbJ0qCXixFAQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.3 on page 38 has a scalar assertion followed by a symmetric-matrix extension. The frozen positive scalar target covers the complete first clause: the ambient dimension and body quantifiers, the standard Gaussian law, the convex-body definition from Section 1.1, the Lebesgue barycenter condition, scalar dilation and log-concavity on the real line. The second clause has a separate source coordinate and follows in the negative direction from the pinned refutation by setting the matrix to the identity.",
+  "source_digest": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3",
+  "target_id": "proposition"
+}

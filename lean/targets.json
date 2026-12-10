@@ -24,6 +24,30 @@
           "value": "这一问考察勒贝格质心在原点是否足以保证标量形式的高斯 B 定理。该定理对中心对称凸体成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-dimensional case has constant Gaussian mass one. In every positive dimension scalar dilation has positive finite Gaussian mass at each real parameter.",
+        "correspondence": {
+          "conclusion": "The mass of the exp t dilate has concave real logarithm for all real t. The frozen target declares the positive proposition, to which the proof candidate applies a refutation.",
+          "correspondence": "Each frozen manuscript clause is tied to a literal Lean fragment. The coordinatewise integral condition is equivalent to the vector barycenter condition by positivity and finiteness of the volume.",
+          "definitions": "Sections 1.1 and 1.2 supply the convex-body and standard Gaussian settings. The target uses the finite coordinate product representation and the Lebesgue first moment.",
+          "hypotheses": "K is compact and real convex with nonempty interior and has zero Lebesgue moment in each coordinate. The quantifier ranges over all dimensions and all such bodies.",
+          "reviewer": "site-review-m-WWm4PdS-zcAK3QSO31IlK_SBjUVfAbJ0qCXixFAQU",
+          "scope": "The registered proposition is the first, scalar clause of Question 5.3. The symmetric-matrix generalization has its own locator and receives a negative answer by specializing to the identity.",
+          "source_statement": "Question 5.3, first clause, asks whether the Gaussian mass of the exponential scalar dilates of each convex body with Lebesgue barycenter at zero is log-concave."
+        },
+        "dependencies": "The frozen target imports Mathlib. The optional refutation cites the pinned TrureTuring result through a separate Solution.lean file.",
+        "domains": "Finite-dimensional real coordinate spaces are represented by Fin n → ℝ, and the parameter t ranges over ℝ with no restriction.",
+        "evidence": {
+          "audit_sha256": "29d52ace9d455855116db4ada9ac218c8183209f6d17eb038e392bb6e8941af3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7b2b035ee74cca49d072074bd2b24a4ef1c8f3cbc7fd3edbd2f60b7d18deb72"
+        },
+        "nonvacuity": "A symmetric cube provides an admissible body. The pinned result uses a sixteen-dimensional admissible pyramid to refute the universal assertion.",
+        "preparer": "site-publication-0be7cb2d517aade426f51b5f56431ec6d5f8923e",
+        "reviewer": "site-review-m-WWm4PdS-zcAK3QSO31IlK_SBjUVfAbJ0qCXixFAQU",
+        "source_sha256": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3",
+        "target_digest": "d3f4983467552497d2970844ae2a21908fbba9efe53d5dce0a02d2a21156ef50"
+      },
       "source": {
         "authors": [
           "Dmitry Faifman",
@@ -35,7 +59,7 @@
         "revision": "0be7cb2d517aade426f51b5f56431ec6d5f8923e",
         "sha256": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3f4983467552497d2970844ae2a21908fbba9efe53d5dce0a02d2a21156ef50"
     }
   }

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\gamma_n$ be the standard Gaussian probability measure on $\\mathbb{R}^n$.",
+      "id": "standard-gaussian-law",
+      "lean_fragment": "private noncomputable def centredDilationGaussian (n : ℕ) : Measure (Fin n → ℝ) :=\n  Measure.pi (fun _ : Fin n => gaussianReal 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex body is a compact convex set with nonempty interior.",
+      "id": "convex-body",
+      "lean_fragment": "private def centredDilationConvexBody {n : ℕ} (K : Set (Fin n → ℝ)) : Prop :=\n  Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lebesgue barycenter condition is $\\int_K x\\,dx=0$, equivalently $\\int_K x_i\\,dx=0$ for every coordinate $i$, since $K$ has positive finite volume.",
+      "id": "lebesgue-barycenter",
+      "lean_fragment": "private def centredDilationBarycenterZero {n : ℕ} (K : Set (Fin n → ℝ)) : Prop :=\n  ∀ i : Fin n, ∫ z in K, z i = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dilation is $e^tK=\\{e^tx:x\\in K\\}$. It has nonempty interior, so its Gaussian measure is positive. Log-concavity means that $t\\mapsto\\log(\\gamma_n(e^tK))$ is concave on $\\mathbb{R}$.",
+      "id": "scalar-dilation",
+      "lean_fragment": "(fun t : ℝ => Real.log ((centredDilationGaussian n) (Real.exp t • K)).toReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every dimension $n$ and every convex body $K\\subseteq\\mathbb{R}^n$ whose Lebesgue barycenter is the origin, is the function $t\\mapsto\\gamma_n(e^tK)$ log-concave on $\\mathbb{R}$?",
+      "id": "universal-scalar-log-concavity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (K : Set (Fin n → ℝ)),\n    centredDilationConvexBody K → centredDilationBarycenterZero K →\n      ConcaveOn ℝ Set.univ\n        (fun t : ℝ => Real.log ((centredDilationGaussian n) (Real.exp t • K)).toReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0be7cb2d517aade426f51b5f56431ec6d5f8923e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the complete scalar assertion with coordinatewise Lebesgue first moments and concavity on the real line. A separate proof submission can cite the pinned TrureTuring refutation.",
+      "credit": "Dmitry Faifman and Iosif Polterovich pose the question in arXiv:2607.21539v2, Section 5.2, Question 5.3, first clause, page 38. The later Lean refutation is credited to TrureTuring.",
+      "motivation": "The Gaussian B-theorem uses central symmetry. Question 5.3 asks whether requiring the Lebesgue barycenter to be the origin is sufficient for logarithmic concavity under scalar dilation.",
+      "statement": "Let $\\gamma_n$ be the standard Gaussian probability measure on $\\mathbb{R}^n$. For every dimension $n$ and every convex body $K\\subseteq\\mathbb{R}^n$ whose Lebesgue barycenter is the origin, is the function $t\\mapsto\\gamma_n(e^tK)$ log-concave on $\\mathbb{R}$?",
+      "title": "Gaussian log-concavity under centred scalar dilation (Faifman–Polterovich, Question 5.3)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标以各坐标的勒贝格一阶矩刻画质心条件，并把整个实轴上的对数凹性写成全称命题。后续可另行提交引用固定上游声明的否证。",
+      "credit": "Dmitry Faifman 与 Iosif Polterovich 在 arXiv:2607.21539v2 第 38 页第 5.2 节问题 5.3 第一问提出本题。TrureTuring 提供后续 Lean 否证。",
+      "motivation": "高斯 B 定理以中心对称为假设。问题 5.3 考察把假设放宽为勒贝格质心在原点后，标量伸缩的高斯测度是否仍具有对数凹性。",
+      "statement": "设 $\\gamma_n$ 为 $\\mathbb{R}^n$ 上的标准高斯概率测度。对任意维数 $n$ 和任意勒贝格质心在原点的凸体 $K\\subseteq\\mathbb{R}^n$，函数 $t\\mapsto\\gamma_n(e^tK)$ 在整个 $\\mathbb{R}$ 上是否对数凹？",
+      "title": "勒贝格质心在原点的凸体经标量伸缩后的高斯测度对数凹性（Faifman–Polterovich 问题 5.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071308-1599-FaifmanPolterovichCentredGaussianScalarDilation",
+  "review_scope": {
+    "boundary_cases": "The zero-dimensional case has constant Gaussian mass one. In every positive dimension scalar dilation has positive finite Gaussian mass at each real parameter.",
+    "correspondence": {
+      "conclusion": "The mass of the exp t dilate has concave real logarithm for all real t. The frozen target declares the positive proposition, to which the proof candidate applies a refutation.",
+      "correspondence": "Each frozen manuscript clause is tied to a literal Lean fragment. The coordinatewise integral condition is equivalent to the vector barycenter condition by positivity and finiteness of the volume.",
+      "definitions": "Sections 1.1 and 1.2 supply the convex-body and standard Gaussian settings. The target uses the finite coordinate product representation and the Lebesgue first moment.",
+      "hypotheses": "K is compact and real convex with nonempty interior and has zero Lebesgue moment in each coordinate. The quantifier ranges over all dimensions and all such bodies.",
+      "reviewer": "site-review-m-WWm4PdS-zcAK3QSO31IlK_SBjUVfAbJ0qCXixFAQU",
+      "scope": "The registered proposition is the first, scalar clause of Question 5.3. The symmetric-matrix generalization has its own locator and receives a negative answer by specializing to the identity.",
+      "source_statement": "Question 5.3, first clause, asks whether the Gaussian mass of the exponential scalar dilates of each convex body with Lebesgue barycenter at zero is log-concave."
+    },
+    "dependencies": "The frozen target imports Mathlib. The optional refutation cites the pinned TrureTuring result through a separate Solution.lean file.",
+    "domains": "Finite-dimensional real coordinate spaces are represented by Fin n → ℝ, and the parameter t ranges over ℝ with no restriction.",
+    "nonvacuity": "A symmetric cube provides an admissible body. The pinned result uses a sixteen-dimensional admissible pyramid to refute the universal assertion.",
+    "preparer": "site-publication-0be7cb2d517aade426f51b5f56431ec6d5f8923e",
+    "reviewer": "site-review-m-WWm4PdS-zcAK3QSO31IlK_SBjUVfAbJ0qCXixFAQU",
+    "source_sha256": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3",
+    "target_digest": "d3f4983467552497d2970844ae2a21908fbba9efe53d5dce0a02d2a21156ef50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitry Faifman",
+      "Iosif Polterovich"
+    ],
+    "locator": "§5.2, Question 5.3, first clause, printed and PDF p. 38.",
+    "path": "README.md",
+    "prior_credit": "Faifman and Polterovich pose the scalar assertion in Question 5.3. The TrureTuring development at 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies a Lean refutation using a centred 16-dimensional pyramid. The same counterexample answers the symmetric matrix extension negatively by taking S to be the identity.",
+    "revision": "0be7cb2d517aade426f51b5f56431ec6d5f8923e",
+    "sha256": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3"
+  },
+  "source_digest": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3",
+  "sources": {
+    "README.md": {
+      "sha256": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory Set\nopen scoped Pointwise\n\nprivate noncomputable def centredDilationGaussian (n : ℕ) : Measure (Fin n → ℝ) :=\n  Measure.pi (fun _ : Fin n => gaussianReal 0 1)\n\nprivate def centredDilationConvexBody {n : ℕ} (K : Set (Fin n → ℝ)) : Prop :=\n  Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty\n\nprivate def centredDilationBarycenterZero {n : ℕ} (K : Set (Fin n → ℝ)) : Prop :=\n  ∀ i : Fin n, ∫ z in K, z i = 0\n\n/-- Faifman–Polterovich Question 5.3 for scalar dilations. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (K : Set (Fin n → ℝ)),\n    centredDilationConvexBody K → centredDilationBarycenterZero K →\n      ConcaveOn ℝ Set.univ\n        (fun t : ℝ => Real.log ((centredDilationGaussian n) (Real.exp t • K)).toReal)\n",
+    "state": "preparing",
+    "target_digest": "d3f4983467552497d2970844ae2a21908fbba9efe53d5dce0a02d2a21156ef50"
+  },
+  "target_id": "proposition"
+}
