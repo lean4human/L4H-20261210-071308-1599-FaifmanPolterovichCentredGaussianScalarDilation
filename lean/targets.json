@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071308-1599-FaifmanPolterovichCentredGaussianScalarDilation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\gamma_n$ be the standard Gaussian probability measure on $\\mathbb{R}^n$. For every dimension $n$ and every convex body $K\\subseteq\\mathbb{R}^n$ whose Lebesgue barycenter is the origin, is the function $t\\mapsto\\gamma_n(e^tK)$ log-concave on $\\mathbb{R}$?",
+          "title": "Gaussian log-concavity under centred scalar dilation (Faifman–Polterovich, Question 5.3)",
+          "value": "The question tests whether zero Lebesgue barycenter suffices for the scalar Gaussian B-theorem, which is known for centrally symmetric convex bodies."
+        },
+        "zh": {
+          "statement": "设 $\\gamma_n$ 为 $\\mathbb{R}^n$ 上的标准高斯概率测度。对任意维数 $n$ 和任意勒贝格质心在原点的凸体 $K\\subseteq\\mathbb{R}^n$，函数 $t\\mapsto\\gamma_n(e^tK)$ 在整个 $\\mathbb{R}$ 上是否对数凹？",
+          "title": "勒贝格质心在原点的凸体经标量伸缩后的高斯测度对数凹性（Faifman–Polterovich 问题 5.3）",
+          "value": "这一问考察勒贝格质心在原点是否足以保证标量形式的高斯 B 定理。该定理对中心对称凸体成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitry Faifman",
+          "Iosif Polterovich"
+        ],
+        "locator": "§5.2, Question 5.3, first clause, printed and PDF p. 38.",
+        "path": "README.md",
+        "prior_credit": "Faifman and Polterovich pose the scalar assertion in Question 5.3. The TrureTuring development at 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies a Lean refutation using a centred 16-dimensional pyramid. The same counterexample answers the symmetric matrix extension negatively by taking S to be the identity.",
+        "revision": "0be7cb2d517aade426f51b5f56431ec6d5f8923e",
+        "sha256": "4e24e4d54d145dc9973abb271d8dedc5c4b8108958aef325376a2f0e3ed6f4d3"
+      },
+      "state": "preparing",
+      "target_digest": "d3f4983467552497d2970844ae2a21908fbba9efe53d5dce0a02d2a21156ef50"
+    }
+  }
 }
